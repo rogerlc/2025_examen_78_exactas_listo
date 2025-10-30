@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Examen Linux - 10 Preguntas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+    .question { background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .controls { margin-top: 8px; }
+    .controls button { margin-right: 8px; padding: 6px 10px; border-radius: 6px; border: 0; cursor: pointer; }
+    .read-btn { background:#007bff; color:#fff; }
+    .trans-btn { background:#28a745; color:#fff; }
+    label.correct {
+      background-color: #d4edda;
+      color: #155724;
+      font-weight: bold;
+      display: block;
+      padding: 5px;
+      border-radius: 4px;
+    }
+    label.incorrect {
+      background-color: #f8d7da;
+      color: #721c24;
+      font-weight: bold;
+      display: block;
+      padding: 5px;
+      border-radius: 4px;
+    }
+    .explanation { display: none; margin-top: 10px; background: #eef; padding: 10px; border-left: 5px solid #00f; border-radius: 5px; }
+    button { margin: 5px; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    .btn-grade { background-color: #4CAF50; color: white; }
+    .btn-explanation { background-color: #2196F3; color: white; }
+    .btn-review { background-color: #FF9800; color: white; }
+    .btn-reset { background-color: #f44336; color: white; }
+
+    #resultado {
+      display: inline-block;
+      margin-left: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Examen Linux - 10 Preguntas</h1>
+  <div id="quiz"></div>
+
+  <button class="btn-grade" onclick="calificar()">✓ Calificar</button>
+  <button class="btn-explanation" onclick="mostrarExplicaciones()">📘 Mostrar explicaciones</button>
+  <button class="btn-review" onclick="repaso()">🔎 Repaso</button>
+  <button class="btn-reset" onclick="reiniciar()">↺ Reiniciar examen</button>
+  <span id="resultado"></span>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    window.onload = function () {
+      const quizDiv = document.getElementById('quiz');
+
+      preguntas.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.dataset.answer = Array.isArray(q.correct) ? q.correct.join(',') : q.correct;
+
+        let html = `<p><span class="num">${index + 1}.</span> <span class="qtext">${q.question}</span></p>`;
+
+        // Botones de voz para la pregunta
+        html += `<div class="controls">
+                   <button class="read-btn" type="button" onclick="readQuestion(${index})">🔊 Read English</button>
+                   <button class="trans-btn" type="button" onclick="translateQuestion(${index})">🌐 Translate to Spanish</button>
+                 </div>`;
+
+        const tipo = Array.isArray(q.correct) && q.correct.length > 1 ? 'checkbox' : 'radio';
+
+        // Insertar respuestas + botones condicionales
+        q.options.forEach((opt, optIndex) => {
+          const esComando = /(\/|--|\.|:|sudo|apt|yum|wget|rpm|ssh|userdel)/i.test(opt);
+          const tieneNumero = /\d/.test(opt);
+          const esCorta = /^[A-Za-z]{1,3}$/.test(opt);
+          const mostrarBotones = !(esComando || tieneNumero || esCorta);
+
+          html += `<label><input type="${tipo}" name="q${index + 1}" value="${opt}"> ${opt}</label>`;
+
+          if (mostrarBotones) {
+            html += `
+              <div class="controls">
+                <button class="read-btn" type="button" onclick="readAnswer(${index}, ${optIndex})">🔊 Read English</button>
+                <button class="trans-btn" type="button" onclick="translateAnswer(${index}, ${optIndex})">🌐 Translate to Spanish</button>
+              </div>`;
+          }
+          html += `<br>`;
+        });
+
+        html += `<div class="explanation">${q.explanation}</div>`;
+        div.innerHTML = html;
+        quizDiv.appendChild(div);
+      });
+    };
+  </script>
+</body>
+</html>

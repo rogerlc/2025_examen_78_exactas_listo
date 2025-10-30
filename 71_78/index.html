@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Examen Linux - 71 a 78</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    .question { background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .controls { margin-top: 8px; }
+    .controls button { margin-right: 8px; padding: 6px 10px; border-radius: 6px; border: 0; cursor: pointer; }
+    .read-btn { background:#007bff; color:#fff; }
+    .trans-btn { background:#28a745; color:#fff; }
+    label.correct { background-color: #d4edda; color: #155724; font-weight: bold; display: block; padding: 5px; border-radius: 4px; }
+    label.incorrect { background-color: #f8d7da; color: #721c24; font-weight: bold; display: block; padding: 5px; border-radius: 4px; }
+    .explanation { display: none; margin-top: 10px; background: #eef; padding: 10px; border-left: 5px solid #00f; border-radius: 5px; }
+    button.main { margin: 5px; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    .btn-grade { background-color: #4CAF50; color: white; }
+    .btn-explanation { background-color: #2196F3; color: white; }
+    .btn-review { background-color: #FF9800; color: white; }
+    .btn-reset { background-color: #f44336; color: white; }
+    #resultado { display: inline-block; margin-left: 20px; font-weight: bold; color: #333; }
+    .answer-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .answer-row button { padding:4px 8px; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Examen Linux - Preguntas 71 a 78</h1>
+  <div id="quiz"></div>
+
+  <button class="main btn-grade" onclick="calificar()">✓ Calificar</button>
+  <button class="main btn-explanation" onclick="mostrarExplicaciones()">📘 Mostrar explicaciones</button>
+  <button class="main btn-review" onclick="repaso()">🔎 Repaso</button>
+  <button class="main btn-reset" onclick="reiniciar()">↺ Reiniciar examen</button>
+  <span id="resultado"></span>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
